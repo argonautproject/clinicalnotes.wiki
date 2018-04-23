@@ -41,7 +41,7 @@ Find
 - to give you : **'GET [Base]/DocumentReference?patient=[id]&encounter.reason=[reason code]'**
 
 
-#### Testing on Postman for `https://vonk.furore.com`
+#### Testing on Postman for `http://vonk.furore.com`
 
 - using the Build example:
     - patient resource id 'xcda'
@@ -50,7 +50,7 @@ Find
 
 - the Query:
 
-`GET https://vonk.furore.com/DocumentReference?patient=xcda&encounter.reason=T-D8200`
+GET http://vonk.furore.com/DocumentReference?patient=xcda&encounter.reason=T-D8200
 
 results in a Bundle with a single result.
 ~~~
@@ -275,13 +275,10 @@ results in a Bundle with a single result.
 }
 ~~~
 
-
-
-
-
 ### Approach 2  -filter by  Encounter.diagnosis condition codes
 1. Assume filter by Diagnosis using 'DocRef.context.encounter' 
-Note a lot of this is used instead of Encounter
+   - Note a lot of this is used instead of Encounter
+~~~
 "context": {
     "related": [
         {
@@ -316,11 +313,11 @@ Find
 
 
 - search by patient : `GET [Base]/DocumentReference?patient=[id]`
-- add Encounter filter : GET '[Base]/Encounter?diagnosis=Condition/[id]'
-- add Condition filter : GET '[Base]/Condition?code=194818000'
-- to give you : **'GET [Base]/DocumentReference?patient=[id]&encounter.diagnosis:Condition.code=[reason code]'**
+- add Encounter filter : GET `[Base]/Encounter?diagnosis=Condition/[id]`
+- add Condition filter : GET `[Base]/Condition?code=194818000`
+- to give you : **GET `[Base]/DocumentReference?patient=[id]&encounter.diagnosis:Condition.code=[reason code]`**
 
-#### Testing on Postman for `https://vonk.furore.com`
+#### Testing on Postman for `http://vonk.furore.com`
 
 - using the Build example:
     - patient resource id 'xcda'
@@ -330,7 +327,7 @@ Find
 
 - the Query:
 
-**GET** 'http://vonk.furore.com/DocumentReference?patient=xcda&encounter.diagnosis:Condition.code=foo'
+**GET** http://vonk.furore.com/DocumentReference?patient=xcda&encounter.diagnosis:Condition.code=foo
 
 results in a Bundle with a single result.
 
